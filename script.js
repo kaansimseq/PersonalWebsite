@@ -199,3 +199,14 @@ for (const item of QA) {
   });
   questions.append(chip);
 }
+
+// A plain mouse wheel only scrolls vertically; turn it sideways over the question row.
+questions.addEventListener(
+  "wheel",
+  (e) => {
+    if (!e.deltaY || questions.scrollWidth <= questions.clientWidth) return;
+    e.preventDefault();
+    questions.scrollLeft += e.deltaY;
+  },
+  { passive: false }
+);

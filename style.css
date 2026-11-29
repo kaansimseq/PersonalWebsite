@@ -189,7 +189,7 @@ body {
   padding: 10px 16px;
   border-top: 1px solid var(--dock-border);
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin; /* visible cue that more questions sit to the right */
 }
 
 .chat-questions:empty {
