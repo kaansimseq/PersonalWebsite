@@ -367,6 +367,16 @@ body {
   object-fit: contain;
 }
 
+/* LinkedIn's approved white [in] logo on LinkedIn blue. */
+.tile-linkedin {
+  background: #0a66c2;
+}
+
+.tile-linkedin img {
+  width: 60%;
+  height: 60%;
+}
+
 /* Official logo artwork that is already a full icon: shown as-is, no tile behind it. */
 .tile-logo {
   background: none;
