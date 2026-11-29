@@ -99,3 +99,101 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
     for (const item of items) item.style.removeProperty("--scale");
   });
 }
+
+// Chat: preset questions, answered with a typing effect.
+const QA = [
+  {
+    q: "Ne iş yapıyorsun?",
+    a: ["Yazılım geliştirmeyi yapay zekâ ile birlikte düşünen bir geliştiriciyim. Kodu AI ile yazıyorum, iş süreçlerini AI ile otomatikleştiriyorum. Odağım, bir fikri olabildiğince hızlı çalışan bir ürüne dönüştürmek."],
+  },
+  {
+    q: "Yazılıma nasıl başladın?",
+    a: ["Yeditepe Üniversitesi Yazılım Geliştirme bölümünden mezun oldum. Yazılıma geleneksel yoldan başladım, ama zamanla yapay zekâyı sürecimin merkezine aldım. Bugün kod yazmaktan otomasyon kurmaya kadar her işimde AI ile çalışıyorum."],
+  },
+  {
+    q: "Neleri otomatikleştiriyorsun?",
+    a: ["İnsanların elle yaptığı, tekrar eden işleri n8n ve AI agent'larla otomatikleştiriyorum. Böylece zaman asıl önemli işlere kalıyor."],
+  },
+  {
+    q: "AI-Native geliştirme ne demek?",
+    a: [
+      "Cursor ve Claude Code gibi araçları yardımcı olarak değil, ekip arkadaşı olarak kullanıyorum. Ama bu \"AI ne yazdıysa kabul et\" demek değil.",
+      "Mimariyi ben kuruyorum, kodu okuyorum, test ediyorum ve sonucun sorumluluğunu alıyorum. Böylece bir ekibin haftalarca süren işini tek başıma çok daha kısa sürede çıkarabiliyorum.",
+    ],
+  },
+  {
+    q: "Vibe coding herkesin yapabileceği bir şey değil mi?",
+    a: [
+      "Asıl beceri AI'ı kullanmak değil, doğru kullanmak. Hangi işi AI'a bırakacağımı bilmek, doğru context'i vermek, çıktıyı sorgulamak ve hatayı fark etmek gerekiyor.",
+      "Yazılım temelim, AI'ın ürettiğini anlamamı ve gerektiğinde düzeltmemi sağlıyor.",
+    ],
+  },
+  {
+    q: "Birlikte çalışabilir miyiz?",
+    a: ["Tekrar eden bir süreci otomatikleştirmek ya da aklındaki bir fikri hızlıca hayata geçirmek istiyorsan bana yazabilirsin."],
+    links: true,
+  },
+];
+
+const log = document.querySelector(".chat-log");
+const questions = document.querySelector(".chat-questions");
+const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((done) => setTimeout(done, instant ? 0 : ms));
+
+function bubble(cls) {
+  const el = document.createElement("p");
+  el.className = "bubble " + cls;
+  log.append(el);
+  log.scrollTop = log.scrollHeight;
+  return el;
+}
+
+async function reply(text) {
+  const typing = bubble("bubble-them bubble-typing");
+  typing.setAttribute("aria-hidden", "true");
+  typing.innerHTML = '<span class="dot"></span>'.repeat(3);
+  await wait(600);
+  typing.remove();
+
+  // Screen readers get the whole answer at once; the typed copy is hidden from them.
+  const el = bubble("bubble-them");
+  const full = document.createElement("span");
+  full.className = "sr-only";
+  full.textContent = text;
+  const typed = document.createElement("span");
+  typed.setAttribute("aria-hidden", "true");
+  el.append(full, typed);
+  // Characters follow elapsed time, so throttled timers (background tabs) skip ahead instead of stalling.
+  const chars = [...text];
+  const start = performance.now();
+  let shown = 0;
+  while (shown < chars.length) {
+    shown = instant ? chars.length : Math.min(chars.length, Math.floor((performance.now() - start) / 18) + 1);
+    typed.textContent = chars.slice(0, shown).join("");
+    log.scrollTop = log.scrollHeight;
+    if (shown < chars.length) await wait(18);
+  }
+}
+
+for (const item of QA) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.textContent = item.q;
+  chip.addEventListener("click", async () => {
+    chip.remove();
+    const rest = [...questions.children];
+    for (const c of rest) c.disabled = true; // one answer at a time
+    bubble("bubble-me").textContent = item.q;
+    for (const text of item.a) await reply(text);
+    if (item.links) {
+      await wait(300);
+      bubble("bubble-them").innerHTML =
+        '<a href="https://www.linkedin.com/in/kaansimsekk" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/kaansimseq" target="_blank" rel="noopener">GitHub</a>';
+    }
+    for (const c of rest) c.disabled = false;
+    // The clicked chip is gone; keep keyboard users in the chip row.
+    if (document.activeElement === document.body) rest[0]?.focus({ preventScroll: true });
+  });
+  questions.append(chip);
+}
