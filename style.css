@@ -62,8 +62,9 @@ body {
 }
 
 .avatar {
-  width: 88px;
-  height: 88px;
+  /* 120px, shrinking to 88px on short screens so the page doesn't have to scroll */
+  width: clamp(88px, 100vh - 632px, 120px);
+  height: clamp(88px, 100vh - 632px, 120px);
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
@@ -90,8 +91,8 @@ body {
   margin-top: 56px;
   width: min(680px, 100%);
   /* Shrinks on short screens so the card stays above the fixed dock. */
-  height: clamp(200px, 100vh - 530px, 480px);
-  height: clamp(200px, 100dvh - 530px, 480px);
+  height: clamp(200px, 100vh - 562px, 480px);
+  height: clamp(200px, 100dvh - 562px, 480px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--dock-border);
