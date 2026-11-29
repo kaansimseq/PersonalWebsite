@@ -117,7 +117,7 @@ const QA = [
   {
     q: "AI-Native geliştirme ne demek?",
     a: [
-      "Cursor ve Claude Code gibi araçları yardımcı olarak değil, ekip arkadaşı olarak kullanıyorum. Ama bu \"AI ne yazdıysa kabul et\" demek değil.",
+      "Claude Code gibi araçları yardımcı olarak değil, ekip arkadaşı olarak kullanıyorum. Ama bu \"AI ne yazdıysa kabul et\" demek değil.",
       "Mimariyi ben kuruyorum, kodu okuyorum, test ediyorum ve sonucun sorumluluğunu alıyorum. Böylece bir ekibin haftalarca süren işini tek başıma çok daha kısa sürede çıkarabiliyorum.",
     ],
   },
@@ -199,7 +199,7 @@ for (const item of QA) {
     if (item.links) {
       await wait(300);
       bubble("bubble-them").innerHTML =
-        '<a href="https://www.linkedin.com/in/kaansimsekk" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/kaansimseq" target="_blank" rel="noopener">GitHub</a>';
+        '📩 <a href="mailto:kaansimsek.dev@gmail.com">kaansimsek.dev@gmail.com</a>';
       log.scrollTop = log.scrollHeight;
     }
     for (const c of rest) c.disabled = false;
