@@ -2,7 +2,7 @@
   --bg: #f4f4f5;
   --bg-glow: #ffffff;
   --text: #18181b;
-  --muted: #71717a;
+  --muted: #52525b;
   --dock-bg: rgba(255, 255, 255, 0.6);
   --dock-border: rgba(0, 0, 0, 0.06);
   --dock-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
@@ -44,7 +44,6 @@ body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 /* Profile */
@@ -179,7 +178,7 @@ body {
 }
 
 [data-theme="dark"] .tile-github {
-  background: #2d2d30;
+  background: #3f3f46;
 }
 
 .tile-appstore {
@@ -187,7 +186,7 @@ body {
 }
 
 .tile-cv {
-  background: linear-gradient(180deg, #a1a1aa, #52525b);
+  background: linear-gradient(180deg, #71717a, #3f3f46);
 }
 
 .dock-sep {
@@ -215,17 +214,25 @@ body {
   transition: opacity 0.15s;
 }
 
-.dock-item:hover .dock-label,
 .dock-item:focus-visible .dock-label {
   opacity: 1;
+}
+
+/* Touch devices would keep the label stuck after a tap. */
+@media (hover: hover) {
+  .dock-item:hover .dock-label {
+    opacity: 1;
+  }
 }
 
 .dock-item:focus-visible {
   --scale: 1.4;
 }
 
+/* outline, not box-shadow: forced-colors mode drops shadows */
 .dock-item:focus-visible .dock-tile {
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #0a84ff;
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
 }
 
 @media (max-width: 480px) {

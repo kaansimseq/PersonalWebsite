@@ -1,9 +1,12 @@
 // Theme toggle
 const root = document.documentElement;
+const toggle = document.querySelector(".theme-toggle");
+toggle.setAttribute("aria-pressed", root.dataset.theme === "dark");
 
-document.querySelector(".theme-toggle").addEventListener("click", () => {
+toggle.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
+  toggle.setAttribute("aria-pressed", next === "dark");
   try {
     localStorage.setItem("theme", next);
   } catch (e) {} // private mode: theme still switches, just isn't remembered
@@ -18,14 +21,24 @@ const RANGE = 140; // px from cursor where growth fades to zero
 if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
   let frame = 0;
   let pointerX = 0;
+  let centers = [];
+
+  // Resting centers (all tiles at scale 1), so growing tiles don't shift the distances and cause jitter.
+  const measure = () => {
+    centers = items.map((item) => {
+      const r = item.getBoundingClientRect();
+      return r.left + r.width / 2;
+    });
+  };
+  measure();
+  addEventListener("resize", measure);
 
   const update = () => {
     frame = 0;
-    for (const item of items) {
-      const r = item.getBoundingClientRect();
-      const d = Math.abs(pointerX - (r.left + r.width / 2));
+    items.forEach((item, i) => {
+      const d = Math.abs(pointerX - centers[i]);
       item.style.setProperty("--scale", 1 + MAX_EXTRA * Math.max(0, 1 - d / RANGE));
-    }
+    });
   };
 
   dock.addEventListener("pointermove", (e) => {
