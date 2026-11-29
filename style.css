@@ -9,6 +9,7 @@
   --label-bg: #27272a;
   --label-text: #fafafa;
   --toggle-bg: rgba(255, 255, 255, 0.7);
+  --bubble: rgba(0, 0, 0, 0.06);
   --tile: 56px;
   --gap: 10px;
   color-scheme: light;
@@ -25,6 +26,7 @@
   --label-bg: #f4f4f5;
   --label-text: #18181b;
   --toggle-bg: rgba(40, 40, 44, 0.7);
+  --bubble: rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
 
@@ -53,11 +55,12 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 100%;
 }
 
 .avatar {
-  width: 112px;
-  height: 112px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
@@ -72,10 +75,154 @@ body {
 
 .role {
   margin-top: 12px;
-  font-size: clamp(36px, 8vw, 72px);
+  font-size: clamp(28px, 7vw, 48px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
+}
+
+/* Chat */
+
+.chat {
+  margin-top: 28px;
+  width: min(520px, 100%);
+  /* Shrinks on short screens so the card stays above the fixed dock. */
+  height: clamp(200px, 100vh - 510px, 280px);
+  height: clamp(200px, 100dvh - 510px, 280px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--dock-border);
+  border-radius: 20px;
+  background: var(--dock-bg);
+  box-shadow: var(--dock-shadow);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  text-align: left;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--dock-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chat-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30d158;
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.bubble-them {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: var(--bubble);
+}
+
+.bubble-me {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: #0a84ff;
+  color: #fff;
+}
+
+.bubble a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.bubble-typing {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.bubble-typing .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: blink 1s infinite;
+}
+
+.bubble-typing .dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.bubble-typing .dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.chat-questions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--dock-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chat-questions:empty {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid #0a84ff;
+  border-radius: 999px;
+  background: none;
+  color: #0a84ff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chip:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Theme toggle */
@@ -249,5 +396,6 @@ body {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
