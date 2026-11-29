@@ -53,8 +53,11 @@ body {
 /* Profile */
 
 .profile {
+  /* Fills the space above the dock; the chat card takes whatever height is left (200-480px). */
+  align-self: stretch;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
   text-align: center;
   width: 100%;
@@ -90,9 +93,9 @@ body {
 .chat {
   margin-top: 56px;
   width: min(680px, 100%);
-  /* Shrinks on short screens so the card stays above the fixed dock. */
-  height: clamp(200px, 100vh - 568px, 480px);
-  height: clamp(200px, 100dvh - 568px, 480px);
+  flex: 1 1 0;
+  min-height: 180px;
+  max-height: 480px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--dock-border);
@@ -470,19 +473,35 @@ body {
   }
 }
 
-/* Short phones: drop the dock lower so it doesn't cover the chat's questions. */
-@media (max-height: 640px) {
+/* Short screens (small phones, 1366x768 laptops): dock lower and tighter gaps, so nothing scrolls or overlaps. */
+@media (max-height: 704px) {
   body {
     padding-bottom: calc(var(--tile) + 58px); /* dock bottom 16 + panel + 20 */
   }
 
   .chat {
     margin-top: 20px;
-    height: 180px;
   }
 
   .dock {
     bottom: 16px;
+  }
+}
+
+/* Landscape phones: too short for a fixed dock, so it joins the page flow below the chat. */
+@media (max-height: 500px) {
+  body {
+    padding-bottom: 24px;
+  }
+
+  .dock {
+    position: static;
+    transform: none;
+    margin-top: 20px;
+  }
+
+  .theme-toggle {
+    position: absolute; /* scrolls away instead of covering the title */
   }
 }
 
