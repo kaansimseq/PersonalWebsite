@@ -38,7 +38,7 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: safe center;
-  padding: 24px 24px calc(var(--tile) + 140px);
+  padding: 24px 24px calc(var(--tile) + 172px);
   background: radial-gradient(ellipse at 50% 35%, var(--bg-glow), var(--bg) 70%);
   background-color: var(--bg);
   color: var(--text);
@@ -120,7 +120,7 @@ body {
 
 .dock {
   position: fixed;
-  bottom: 48px;
+  bottom: 80px;
   left: 50%;
   transform: translateX(-50%);
   /* Fixed height: grown tiles overflow upward like macOS instead of inflating the panel. */
