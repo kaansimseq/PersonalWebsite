@@ -198,8 +198,18 @@ for (const item of QA) {
     for (const text of item.a) await reply(text);
     if (item.links) {
       await wait(300);
-      bubble("bubble-them").innerHTML =
-        '📩 <a href="mailto:kaansimsek.dev@gmail.com">kaansimsek.dev@gmail.com</a>';
+      const contact = bubble("bubble-them");
+      contact.innerHTML = '📩 <a href="mailto:kaansimsek.dev@gmail.com">kaansimsek.dev@gmail.com</a> <span class="copied"></span>';
+      // mailto does nothing without a default mail app (common for webmail users), so also copy the address.
+      contact.querySelector("a").addEventListener("click", (e) => {
+        navigator.clipboard?.writeText(e.currentTarget.textContent).then(
+          () => {
+            contact.querySelector(".copied").textContent = "· kopyalandı ✓";
+            tone(900, 1400, 0.08, 0.08);
+          },
+          () => {}
+        );
+      });
       log.scrollTop = log.scrollHeight;
     }
     for (const c of rest) c.disabled = false;

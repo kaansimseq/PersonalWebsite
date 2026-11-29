@@ -229,6 +229,11 @@ body {
   white-space: nowrap;
 }
 
+.copied {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 /* Theme toggle */
 
 .theme-toggle {
