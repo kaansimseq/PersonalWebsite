@@ -85,11 +85,11 @@ body {
 /* Chat */
 
 .chat {
-  margin-top: 28px;
+  margin-top: 56px;
   width: min(680px, 100%);
   /* Shrinks on short screens so the card stays above the fixed dock. */
-  height: clamp(200px, 100vh - 510px, 480px);
-  height: clamp(200px, 100dvh - 510px, 480px);
+  height: clamp(200px, 100vh - 540px, 480px);
+  height: clamp(200px, 100dvh - 540px, 480px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--dock-border);
