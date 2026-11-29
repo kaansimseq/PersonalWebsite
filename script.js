@@ -23,6 +23,17 @@ function tone(from, to, duration, volume, type = "sine") {
   } catch (e) {} // no Web Audio: stay silent
 }
 
+// Unlock audio inside the visitor's first gesture: Safari only lets an AudioContext
+// start from a click/tap/key handler, so creating it later on hover would stay muted.
+function unlockAudio() {
+  try {
+    audio ||= new AudioContext();
+    audio.resume();
+  } catch (e) {}
+  for (const type of ["pointerdown", "keydown", "touchend"]) removeEventListener(type, unlockAudio, true);
+}
+for (const type of ["pointerdown", "keydown", "touchend"]) addEventListener(type, unlockAudio, true);
+
 // Theme toggle
 const root = document.documentElement;
 const toggle = document.querySelector(".theme-toggle");
