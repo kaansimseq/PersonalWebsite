@@ -167,9 +167,17 @@ async function reply(text) {
   const chars = [...text];
   const start = performance.now();
   let shown = 0;
+  let lastTick = 0;
   while (shown < chars.length) {
     shown = instant ? chars.length : Math.min(chars.length, Math.floor((performance.now() - start) / 18) + 1);
     typed.textContent = chars.slice(0, shown).join("");
+    // Keyboard-like ticks, at most ~16 a second so fast typing doesn't turn into a buzz.
+    const now = performance.now();
+    if (now - lastTick > 60 && chars[shown - 1] !== " ") {
+      lastTick = now;
+      const pitch = 1800 + Math.random() * 600;
+      tone(pitch, pitch * 0.8, 0.02, 0.03, "triangle");
+    }
     log.scrollTop = log.scrollHeight;
     if (shown < chars.length) await wait(18);
   }
@@ -186,6 +194,7 @@ for (const item of QA) {
     const rest = [...questions.children];
     for (const c of rest) c.disabled = true; // one answer at a time
     bubble("bubble-me").textContent = item.q;
+    tone(600, 1300, 0.12, 0.1); // rising "send" swoosh
     for (const text of item.a) await reply(text);
     if (item.links) {
       await wait(300);
