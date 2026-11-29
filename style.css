@@ -56,6 +56,7 @@ body {
   align-items: center;
   text-align: center;
   width: 100%;
+  min-width: 0; /* the one-row chip strip must not widen the page */
 }
 
 .avatar {
@@ -119,6 +120,7 @@ body {
 }
 
 .chat-log {
+  position: relative; /* keeps the .sr-only spans inside the scroller */
   flex: 1;
   overflow-y: auto;
   display: flex;
@@ -388,6 +390,17 @@ body {
   :root {
     --tile: 50px;
     --gap: 8px;
+  }
+}
+
+/* Short phones: drop the dock lower so it doesn't cover the chat's questions. */
+@media (max-height: 640px) {
+  body {
+    padding-bottom: calc(var(--tile) + 116px);
+  }
+
+  .dock {
+    bottom: 16px;
   }
 }
 

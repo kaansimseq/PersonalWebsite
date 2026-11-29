@@ -181,6 +181,7 @@ for (const item of QA) {
   chip.className = "chip";
   chip.textContent = item.q;
   chip.addEventListener("click", async () => {
+    const refocus = document.activeElement === chip;
     chip.remove();
     const rest = [...questions.children];
     for (const c of rest) c.disabled = true; // one answer at a time
@@ -190,10 +191,11 @@ for (const item of QA) {
       await wait(300);
       bubble("bubble-them").innerHTML =
         '<a href="https://www.linkedin.com/in/kaansimsekk" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/kaansimseq" target="_blank" rel="noopener">GitHub</a>';
+      log.scrollTop = log.scrollHeight;
     }
     for (const c of rest) c.disabled = false;
     // The clicked chip is gone; keep keyboard users in the chip row.
-    if (document.activeElement === document.body) rest[0]?.focus({ preventScroll: true });
+    if (refocus) rest[0]?.focus({ preventScroll: true });
   });
   questions.append(chip);
 }
