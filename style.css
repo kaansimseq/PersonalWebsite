@@ -39,8 +39,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  place-items: safe center;
-  padding: 24px 24px calc(var(--tile) + 204px);
+  /* Content sits on the dock: 56px above it, same as the title-to-chat gap. */
+  align-items: safe end;
+  justify-items: center;
+  padding: 24px 24px calc(var(--tile) + 190px); /* dock bottom 112 + panel (tile + 22) + 56 */
   background: radial-gradient(ellipse at 50% 35%, var(--bg-glow), var(--bg) 70%);
   background-color: var(--bg);
   color: var(--text);
@@ -88,8 +90,8 @@ body {
   margin-top: 56px;
   width: min(680px, 100%);
   /* Shrinks on short screens so the card stays above the fixed dock. */
-  height: clamp(200px, 100vh - 540px, 480px);
-  height: clamp(200px, 100dvh - 540px, 480px);
+  height: clamp(200px, 100vh - 530px, 480px);
+  height: clamp(200px, 100dvh - 530px, 480px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--dock-border);
@@ -396,7 +398,12 @@ body {
 /* Short phones: drop the dock lower so it doesn't cover the chat's questions. */
 @media (max-height: 640px) {
   body {
-    padding-bottom: calc(var(--tile) + 116px);
+    padding-bottom: calc(var(--tile) + 58px); /* dock bottom 16 + panel + 20 */
+  }
+
+  .chat {
+    margin-top: 20px;
+    height: 180px;
   }
 
   .dock {
