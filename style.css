@@ -361,8 +361,21 @@ body {
   stroke-linejoin: round;
 }
 
-.tile-linkedin {
-  background: #0a66c2;
+.dock-tile img {
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+}
+
+/* Official logo artwork that is already a full icon: shown as-is, no tile behind it. */
+.tile-logo {
+  background: none;
+  box-shadow: none;
+}
+
+.tile-logo img {
+  width: 100%;
+  height: 100%;
 }
 
 .tile-github {
@@ -373,9 +386,6 @@ body {
   background: #3f3f46;
 }
 
-.tile-appstore {
-  background: linear-gradient(180deg, #1ec8ff, #1170f0);
-}
 
 .tile-cv {
   background: linear-gradient(180deg, #71717a, #3f3f46);
