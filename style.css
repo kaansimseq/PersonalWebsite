@@ -234,6 +234,40 @@ body {
   font-size: 12px;
 }
 
+.chat-lang {
+  display: flex;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bubble);
+}
+
+.chat-lang button {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-lang button[aria-pressed="true"] {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.chat-lang button:disabled {
+  cursor: default;
+}
+
+.chat-lang button:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 2px;
+}
+
 /* Theme toggle */
 
 .theme-toggle {

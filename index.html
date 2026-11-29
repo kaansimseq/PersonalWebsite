@@ -31,10 +31,14 @@
       <p class="role">AI-Native Software Developer</p>
 
       <section class="chat" aria-label="Sohbet">
-        <header class="chat-header"><span class="chat-status" aria-hidden="true"></span>Kaan</header>
-        <div class="chat-log" aria-live="polite">
-          <p class="bubble bubble-them">Merhaba! 👋 Benimle ilgili merak ettiğin bir soruyu seç.</p>
-        </div>
+        <header class="chat-header">
+          <span class="chat-status" aria-hidden="true"></span>Kaan
+          <div class="chat-lang" role="group" aria-label="Dil / Language">
+            <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button>
+            <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+          </div>
+        </header>
+        <div class="chat-log" aria-live="polite"></div>
         <div class="chat-questions"></div>
       </section>
     </main>

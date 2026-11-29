@@ -100,8 +100,8 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
   });
 }
 
-// Chat: preset questions, answered with a typing effect.
-const QA = [
+// Chat: preset questions, answered with a typing effect, in Turkish or English.
+const TR = [
   {
     q: "Ne iş yapıyorsun?",
     a: ["Yazılım geliştirmeyi yapay zekâ ile birlikte düşünen bir geliştiriciyim. Kodu AI ile yazıyorum, iş süreçlerini AI ile otomatikleştiriyorum. Odağım, bir fikri olabildiğince hızlı çalışan bir ürüne dönüştürmek."],
@@ -134,6 +134,45 @@ const QA = [
     links: true,
   },
 ];
+
+const EN = [
+  {
+    q: "What do you do?",
+    a: ["I'm a developer who thinks about software development together with AI. I write code with AI and automate business processes with AI. My focus is turning an idea into a working product as fast as possible."],
+  },
+  {
+    q: "How did you get into software?",
+    a: ["I graduated from Yeditepe University's Software Development program. I started out the traditional way, but over time I put AI at the center of my process. Today I work with AI in everything I do, from writing code to building automations."],
+  },
+  {
+    q: "What do you automate?",
+    a: ["I automate repetitive tasks people do by hand with n8n and AI agents, so time is left for the work that really matters."],
+  },
+  {
+    q: "What does AI-Native development mean?",
+    a: [
+      "I use tools like Claude Code not as assistants but as teammates. But that doesn't mean \"accept whatever the AI writes.\"",
+      "I design the architecture, read the code, test it and take responsibility for the result. That way I can ship on my own, in far less time, work that would take a team weeks.",
+    ],
+  },
+  {
+    q: "Can't anyone do vibe coding?",
+    a: [
+      "The real skill isn't using AI, it's using it right. You need to know which work to hand to AI, give it the right context, question the output and catch its mistakes.",
+      "My software background lets me understand what AI produces and fix it when needed.",
+    ],
+  },
+  {
+    q: "Can we work together?",
+    a: ["If you want to automate a repetitive process or quickly bring an idea to life, feel free to write to me."],
+    links: true,
+  },
+];
+
+const CHAT = {
+  tr: { label: "Sohbet", greeting: "Merhaba! 👋 Benimle ilgili merak ettiğin bir soruyu seç.", copied: "· kopyalandı ✓", qa: TR },
+  en: { label: "Chat", greeting: "Hi! 👋 Pick a question to get to know me.", copied: "· copied ✓", qa: EN },
+};
 
 const log = document.querySelector(".chat-log");
 const questions = document.querySelector(".chat-questions");
@@ -183,7 +222,33 @@ async function reply(text) {
   }
 }
 
-for (const item of QA) {
+const chat = document.querySelector(".chat");
+const langButtons = [...document.querySelectorAll(".chat-lang button")];
+let lang;
+
+// Switching language restarts the chat in that language.
+function setLang(next) {
+  lang = next;
+  try {
+    localStorage.setItem("chatLang", next);
+  } catch (e) {}
+  chat.lang = next;
+  chat.setAttribute("aria-label", CHAT[next].label);
+  for (const b of langButtons) b.setAttribute("aria-pressed", b.dataset.lang === next);
+  log.replaceChildren();
+  bubble("bubble-them").textContent = CHAT[next].greeting;
+  questions.replaceChildren(...CHAT[next].qa.map(chipFor));
+}
+
+for (const b of langButtons) {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    setLang(b.dataset.lang);
+    tone(800, 1200, 0.06, 0.06);
+  });
+}
+
+function chipFor(item) {
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "chip";
@@ -192,7 +257,8 @@ for (const item of QA) {
     const refocus = document.activeElement === chip;
     chip.remove();
     const rest = [...questions.children];
-    for (const c of rest) c.disabled = true; // one answer at a time
+    // One answer at a time, and no language switch mid-answer.
+    for (const c of [...rest, ...langButtons]) c.disabled = true;
     bubble("bubble-me").textContent = item.q;
     tone(600, 1300, 0.12, 0.1); // rising "send" swoosh
     for (const text of item.a) await reply(text);
@@ -204,7 +270,7 @@ for (const item of QA) {
       contact.querySelector("a").addEventListener("click", (e) => {
         navigator.clipboard?.writeText(e.currentTarget.textContent).then(
           () => {
-            contact.querySelector(".copied").textContent = "· kopyalandı ✓";
+            contact.querySelector(".copied").textContent = CHAT[lang].copied;
             tone(900, 1400, 0.08, 0.08);
           },
           () => {}
@@ -212,12 +278,18 @@ for (const item of QA) {
       });
       log.scrollTop = log.scrollHeight;
     }
-    for (const c of rest) c.disabled = false;
+    for (const c of [...rest, ...langButtons]) c.disabled = false;
     // The clicked chip is gone; keep keyboard users in the chip row.
     if (refocus) rest[0]?.focus({ preventScroll: true });
   });
-  questions.append(chip);
+  return chip;
 }
+
+let savedLang;
+try {
+  savedLang = localStorage.getItem("chatLang");
+} catch (e) {}
+setLang(savedLang === "en" ? "en" : "tr");
 
 // A plain mouse wheel only scrolls vertically; turn it sideways over the question row.
 questions.addEventListener(
