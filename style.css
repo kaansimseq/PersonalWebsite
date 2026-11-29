@@ -367,14 +367,20 @@ body {
   object-fit: contain;
 }
 
-/* LinkedIn's approved white [in] logo on LinkedIn blue. */
+/* LinkedIn's blue [in] logo filling the tile; the tile clips off the ® to its right.
+   The letters are cut out of the file, so the white tile behind them shows through. */
 .tile-linkedin {
-  background: #0a66c2;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
 }
 
 .tile-linkedin img {
-  width: 60%;
-  height: 60%;
+  position: absolute;
+  top: -0.5%;
+  left: -0.5%;
+  width: auto;
+  height: 101%; /* slight bleed so no white hairline shows at the tile edge */
 }
 
 /* Official logo artwork that is already a full icon: shown as-is, no tile behind it. */
