@@ -1,15 +1,42 @@
-function pad(n) {
-  return String(n).padStart(2, "0");
+// Theme toggle
+const root = document.documentElement;
+
+document.querySelector(".theme-toggle").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) {} // private mode: theme still switches, just isn't remembered
+});
+
+// macOS-style dock magnification: tiles grow with pointer proximity.
+const dock = document.querySelector(".dock");
+const items = [...dock.querySelectorAll(".dock-item")];
+const MAX_EXTRA = 0.6; // max scale 1.6 right under the cursor
+const RANGE = 140; // px from cursor where growth fades to zero
+
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  let frame = 0;
+  let pointerX = 0;
+
+  const update = () => {
+    frame = 0;
+    for (const item of items) {
+      const r = item.getBoundingClientRect();
+      const d = Math.abs(pointerX - (r.left + r.width / 2));
+      item.style.setProperty("--scale", 1 + MAX_EXTRA * Math.max(0, 1 - d / RANGE));
+    }
+  };
+
+  dock.addEventListener("pointermove", (e) => {
+    pointerX = e.clientX;
+    if (!frame) frame = requestAnimationFrame(update);
+  });
+
+  dock.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    // removeProperty (not "1") so the :focus-visible scale can still apply
+    for (const item of items) item.style.removeProperty("--scale");
+  });
 }
-
-function updateClock() {
-  const now = new Date();
-  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
-
-  document.querySelectorAll("[data-clock-time]").forEach((el) => (el.textContent = time));
-  document.querySelectorAll("[data-clock-date]").forEach((el) => (el.textContent = date));
-}
-
-updateClock();
-setInterval(updateClock, 1000);
