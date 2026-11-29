@@ -367,20 +367,25 @@ body {
   object-fit: contain;
 }
 
-/* LinkedIn's blue [in] logo filling the tile; the tile clips off the ® to its right.
-   The letters are cut out of the file, so the white tile behind them shows through. */
+/* LinkedIn blue tile with white letters. The letters are cut out of LinkedIn's own [in] file, so a
+   white layer is masked to show only through those cut-outs: the gradient covers the inner 88% of the
+   logo's square, minus the logo itself: only the letters are left (not its corners or the ®). */
 .tile-linkedin {
   position: relative;
-  overflow: hidden;
-  background: #fff;
+  background: #0a66c2;
 }
 
-.tile-linkedin img {
+.tile-linkedin::after {
+  content: "";
   position: absolute;
-  top: -0.5%;
-  left: -0.5%;
-  width: auto;
-  height: 101%; /* slight bleed so no white hairline shows at the tile edge */
+  inset: 10%; /* logo square at 80% of the tile, like an app icon */
+  background: #fff;
+  -webkit-mask: linear-gradient(#000 0 0) 50% 50% / 88% 88% no-repeat,
+    url("images/icons/LI-In-Bug.png") 0 0 / auto 100% no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: linear-gradient(#000 0 0) 50% 50% / 88% 88% no-repeat,
+    url("images/icons/LI-In-Bug.png") 0 0 / auto 100% no-repeat;
+  mask-composite: subtract;
 }
 
 /* Official logo artwork that is already a full icon: shown as-is, no tile behind it. */
