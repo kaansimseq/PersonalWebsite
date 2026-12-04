@@ -10,7 +10,10 @@
   --label-text: #fafafa;
   --toggle-bg: rgba(255, 255, 255, 0.7);
   --bubble: rgba(0, 0, 0, 0.06);
-  --tile: 56px;
+  /* 1px on screens 1300px tall or more, shrinking with the screen height (down to 0.5px), so the
+     whole layout keeps the same proportions on laptops (e.g. 1920x1080 at 125% scaling = 730px tall). */
+  --u: clamp(0.5px, 100vh / 1300, 1px);
+  --tile: max(48px, 56 * var(--u));
   --gap: 10px;
   color-scheme: light;
 }
@@ -39,10 +42,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  /* Content sits on the dock: 56px above it, same as the title-to-chat gap. */
+  /* Content sits on the dock, the same gap above it as the title-to-chat gap. */
   align-items: safe end;
   justify-items: center;
-  padding: 24px 24px calc(var(--tile) + 190px); /* dock bottom 112 + panel (tile + 22) + 56 */
+  padding: 24px 24px calc(var(--tile) + 22px + 168 * var(--u)); /* dock bottom 112u + panel (tile + 22) + 56u */
   background: radial-gradient(ellipse at 50% 35%, var(--bg-glow), var(--bg) 70%);
   background-color: var(--bg);
   color: var(--text);
@@ -53,7 +56,7 @@ body {
 /* Profile */
 
 .profile {
-  /* Fills the space above the dock; the chat card takes whatever height is left (200-480px). */
+  /* Fills the space above the dock; the chat card takes whatever height is left (180px-480u). */
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -65,24 +68,23 @@ body {
 }
 
 .avatar {
-  /* 120px, shrinking to 88px on short screens so the page doesn't have to scroll */
-  width: clamp(88px, 100vh - 638px, 120px);
-  height: clamp(88px, 100vh - 638px, 120px);
+  width: calc(120 * var(--u));
+  height: calc(120 * var(--u));
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .name {
-  margin-top: 16px;
-  font-size: 26px;
+  margin-top: calc(16 * var(--u));
+  font-size: max(18px, 26 * var(--u));
   font-weight: 500;
   color: var(--muted);
 }
 
 .role {
-  margin-top: 12px;
-  font-size: clamp(28px, 7vw, 48px);
+  margin-top: calc(12 * var(--u));
+  font-size: clamp(28px, min(7vw, 48 * var(--u)), 48px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -91,11 +93,11 @@ body {
 /* Chat */
 
 .chat {
-  margin-top: 56px;
-  width: min(680px, 100%);
+  margin-top: calc(56 * var(--u));
+  width: min(100%, max(460px, 680 * var(--u)));
   flex: 1 1 0;
   min-height: 180px;
-  max-height: 480px;
+  max-height: max(180px, 480 * var(--u));
   display: flex;
   flex-direction: column;
   border: 1px solid var(--dock-border);
@@ -314,7 +316,7 @@ body {
 
 .dock {
   position: fixed;
-  bottom: 112px;
+  bottom: calc(112 * var(--u));
   left: 50%;
   transform: translateX(-50%);
   /* Fixed height: grown tiles overflow upward like macOS instead of inflating the panel. */
@@ -473,8 +475,8 @@ body {
   }
 }
 
-/* Short screens (small phones, 1366x768 laptops): dock lower and tighter gaps, so nothing scrolls or overlaps. */
-@media (max-height: 704px) {
+/* Very short screens (small phones, 150%-scaled laptops): dock lower and tighter gaps, so nothing scrolls or overlaps. */
+@media (max-height: 600px) {
   body {
     padding-bottom: calc(var(--tile) + 58px); /* dock bottom 16 + panel + 20 */
   }
